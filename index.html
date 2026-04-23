@@ -47,7 +47,6 @@
             flex: 1;
         }
 
-        /* Шапка */
         header {
             display: flex;
             flex-wrap: wrap;
@@ -113,7 +112,6 @@
             color: #0a1f04;
         }
 
-        /* Статистика */
         .stats-bar {
             background: #1b2615;
             border-radius: 2rem;
@@ -122,8 +120,9 @@
             border: 1px solid #4d6432;
             display: flex;
             flex-wrap: wrap;
-            gap: 2rem;
+            gap: 1.5rem;
             justify-content: center;
+            align-items: center;
             color: #b9caa3;
             font-weight: 600;
             font-size: 1.1rem;
@@ -132,12 +131,12 @@
         .stats-bar span {
             color: #c7ff7a;
             font-weight: 800;
+            font-size: 1.3rem;
         }
 
-        /* Сетка коллекций */
         .collections-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 1.8rem;
             margin-top: 1rem;
         }
@@ -148,6 +147,8 @@
             padding: 2rem 1.5rem;
             border: 1px solid #435a2e;
             transition: 0.3s;
+            cursor: pointer;
+            text-align: center;
             position: relative;
             overflow: hidden;
         }
@@ -164,77 +165,56 @@
 
         .collection-card:hover {
             border-color: #b3e55c;
-            box-shadow: 0 16px 35px rgba(179, 229, 92, 0.2);
+            box-shadow: 0 16px 35px rgba(179, 229, 92, 0.25);
             transform: translateY(-6px);
         }
 
         .collection-card .card-icon {
-            font-size: 3rem;
+            font-size: 3.5rem;
             margin-bottom: 1rem;
             display: block;
+            filter: drop-shadow(0 0 10px rgba(179, 229, 92, 0.5));
         }
 
         .collection-card h3 {
-            font-size: 1.7rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: #ecffcc;
-            margin-bottom: 1rem;
             word-break: break-word;
         }
 
-        .collection-card .items-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .collection-card .items-list li {
-            color: #b9caa3;
-            padding: 0.4rem 0;
-            padding-left: 1.5rem;
-            position: relative;
-            font-size: 1rem;
-            word-break: break-word;
-        }
-
-        .collection-card .items-list li::before {
-            content: "🪰";
-            position: absolute;
-            left: 0;
-            font-size: 0.7rem;
-            top: 0.6rem;
-        }
-
-        .collection-card .item-count {
+        .collection-card .arrow {
             display: inline-block;
-            background: #2f4d2f;
-            color: #c7ff7a;
-            padding: 0.3rem 0.8rem;
-            border-radius: 1rem;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            color: #b3e55c;
+            transition: transform 0.3s;
         }
 
-        /* Состояния загрузки */
+        .collection-card:hover .arrow {
+            transform: translateX(5px);
+        }
+
         .loading-state {
             text-align: center;
             padding: 4rem 2rem;
             color: #b9caa3;
+            grid-column: 1 / -1;
         }
 
         .loading-state .big-icon {
             font-size: 5rem;
             display: block;
             margin-bottom: 1rem;
-            animation: buzz 0.5s ease-in-out infinite alternate;
+            animation: buzz 0.3s ease-in-out infinite alternate;
         }
 
         @keyframes buzz {
             from {
-                transform: translateX(-5px) rotate(-5deg);
+                transform: translateX(-4px) rotate(-3deg);
             }
             to {
-                transform: translateX(5px) rotate(5deg);
+                transform: translateX(4px) rotate(3deg);
             }
         }
 
@@ -251,10 +231,6 @@
             margin-bottom: 1rem;
         }
 
-        .empty-state p {
-            font-size: 1.2rem;
-        }
-
         .error-state {
             background: #2d1515;
             border: 1px solid #8b4a4a;
@@ -263,6 +239,7 @@
             text-align: center;
             color: #e9b8b8;
             margin: 2rem 0;
+            grid-column: 1 / -1;
         }
 
         footer {
@@ -288,7 +265,6 @@
 <body>
 <div class="fly-pattern"></div>
 <div class="container">
-    <!-- Шапка -->
     <header>
         <div class="logo-block">
             <div class="logo-icon">🗂</div>
@@ -300,12 +276,10 @@
         <a href="https://Muhi-V-Uhah.github.io" class="back-link">🏠 На главную</a>
     </header>
 
-    <!-- Статистика -->
     <div class="stats-bar" id="statsBar" style="display: none;">
-        📁 Коллекций: <span id="collectionsCount">0</span> | 🪰 Всего мух: <span id="itemsCount">0</span>
+        📁 Всего коллекций: <span id="collectionsCount">0</span>
     </div>
 
-    <!-- Сетка коллекций -->
     <div class="collections-grid" id="collectionsGrid">
         <div class="loading-state">
             <span class="big-icon">🪰</span>
@@ -320,27 +294,22 @@
 </div>
 
 <script>
-    // Эмодзи для коллекций
-    const collectionIcons = ['📁', '📂', '🗃', '🖼', '🎞', '📸', '🔬', '🧬', '✨', '💎', '🌟', '🦋', '🐝', '🪲', '🦗', '🔍', '🎯', '💚', '🌿', '🍀'];
+    const collectionIcons = ['📁', '📂', '🗃', '🖼', '🎞', '📸', '🔬', '🧬', '✨', '💎', '🌟', '🦋', '🐝', '🪲', '🦗', '🔍', '🎯', '💚', '🌿', '🍀', '🪰', '📋', '🏷', '🎨'];
 
     function parseGoTxt(text) {
+        // Убираем всё лишнее, разбиваем по ;
         const blocks = text.split(';');
         const collections = [];
 
         blocks.forEach(block => {
             const trimmed = block.trim();
-            if (trimmed === '') return;
-
-            const items = trimmed
-                .split(',')
-                .map(item => item.trim())
-                .filter(item => item !== '');
-
-            if (items.length > 0) {
-                collections.push({
-                    name: items[0],
-                    items: items
-                });
+            if (trimmed !== '') {
+                // Внутри блока могут быть названия через запятую — берём первое как основное
+                // Но поскольку это просто список коллекций, каждое значение между ; — это название коллекции
+                // Если внутри есть запятые, значит это одно название с запятой или несколько — 
+                // по условию "название один, название два, название три" — это ОДНА коллекция с таким названием
+                // Поэтому берём весь блок как есть
+                collections.push(trimmed);
             }
         });
 
@@ -355,15 +324,11 @@
         const grid = document.getElementById('collectionsGrid');
         const statsBar = document.getElementById('statsBar');
         const collectionsCountEl = document.getElementById('collectionsCount');
-        const itemsCountEl = document.getElementById('itemsCount');
 
         if (!grid) return;
 
-        const totalItems = collections.reduce((sum, col) => sum + col.items.length, 0);
-
-        // Обновляем статистику
         collectionsCountEl.textContent = collections.length;
-        itemsCountEl.textContent = totalItems;
+
         if (collections.length > 0) {
             statsBar.style.display = 'flex';
         } else {
@@ -375,7 +340,7 @@
                         <div class="empty-state">
                             <span class="big-icon">📭</span>
                             <p>Коллекций пока нет</p>
-                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Заполните go.txt и обновите страницу</p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Добавьте названия в go.txt и обновите страницу</p>
                         </div>
                     `;
             return;
@@ -383,26 +348,20 @@
 
         grid.innerHTML = '';
 
-        collections.forEach((collection, index) => {
+        collections.forEach((name, index) => {
             const card = document.createElement('div');
             card.className = 'collection-card';
-
             const icon = getIcon(index);
-            const itemCount = collection.items.length;
-
-            let itemsHTML = '';
-            collection.items.forEach(item => {
-                itemsHTML += `<li>${item}</li>`;
-            });
 
             card.innerHTML = `
                         <span class="card-icon">${icon}</span>
-                        <span class="item-count">${itemCount} шт.</span>
-                        <h3>${collection.name}</h3>
-                        <ul class="items-list">
-                            ${itemsHTML}
-                        </ul>
+                        <h3>${name}</h3>
+                        <span class="arrow">→</span>
                     `;
+
+            card.addEventListener('click', () => {
+                alert(`📁 Коллекция «${name}»\n\nЗдесь пока нет списка мух.\nНо коллекция существует!`);
+            });
 
             grid.appendChild(card);
         });
@@ -414,7 +373,7 @@
         if (statsBar) statsBar.style.display = 'none';
         if (grid) {
             grid.innerHTML = `
-                        <div class="error-state" style="grid-column: 1 / -1;">
+                        <div class="error-state">
                             <span style="font-size: 3rem;">⚠️</span>
                             <p style="margin-top: 1rem;">${message}</p>
                             <p style="font-size: 0.9rem; margin-top: 0.5rem;">Проверьте файл go.txt в папке проекта</p>
@@ -423,7 +382,6 @@
         }
     }
 
-    // Загрузка go.txt
     async function loadGoTxt() {
         try {
             const response = await fetch('./go.txt');
@@ -446,7 +404,6 @@
         }
     }
 
-    // Запуск при загрузке страницы
     window.addEventListener('DOMContentLoaded', function() {
         loadGoTxt();
     });
