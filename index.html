@@ -39,7 +39,7 @@
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 1.5rem 1.8rem;
             position: relative;
@@ -103,6 +103,9 @@
             border: 2px solid #b3e55c;
             transition: 0.3s;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
         }
 
         .back-link:hover {
@@ -110,129 +113,72 @@
             color: #0a1f04;
         }
 
-        /* Блок редактора go.txt */
-        .editor-section {
-            background: #121c0d;
+        /* Статистика */
+        .stats-bar {
+            background: #1b2615;
             border-radius: 2rem;
-            padding: 2rem;
+            padding: 1rem 2rem;
             margin-bottom: 2.5rem;
             border: 1px solid #4d6432;
-        }
-
-        .editor-section h2 {
-            font-size: 1.8rem;
-            color: #d4f2a4;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .editor-section .hint {
-            color: #8fa87a;
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-            font-style: italic;
-        }
-
-        .editor-section .hint code {
-            background: #1a2e0e;
-            padding: 0.2rem 0.5rem;
-            border-radius: 0.3rem;
-            color: #c7ff7a;
-            font-style: normal;
-        }
-
-        textarea {
-            width: 100%;
-            background: #0a0e0a;
-            border: 2px solid #4d6432;
-            border-radius: 1rem;
-            color: #e9f5e1;
-            font-family: 'Inter', monospace;
-            font-size: 1rem;
-            padding: 1.2rem;
-            resize: vertical;
-            min-height: 120px;
-            transition: border-color 0.3s;
-        }
-
-        textarea:focus {
-            outline: none;
-            border-color: #b3e55c;
-        }
-
-        .btn-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.8rem;
-            margin-top: 1rem;
+            gap: 2rem;
+            justify-content: center;
+            color: #b9caa3;
+            font-weight: 600;
+            font-size: 1.1rem;
         }
 
-        .btn {
-            background: #b3e55c;
-            border: none;
-            color: #0a2005;
+        .stats-bar span {
+            color: #c7ff7a;
             font-weight: 800;
-            font-size: 1rem;
-            padding: 0.8rem 2rem;
-            border-radius: 3rem;
-            cursor: pointer;
-            transition: 0.3s;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border: 2px solid #f3ffcf;
-        }
-
-        .btn:hover {
-            background: #d0ff7a;
-            transform: scale(1.03);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid #b3e55c;
-            color: #dcffaf;
-        }
-
-        .btn-outline:hover {
-            background: #b3e55c;
-            color: #0a1f04;
         }
 
         /* Сетка коллекций */
         .collections-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
         }
 
         .collection-card {
-            background: #1b2615;
-            border-radius: 1.5rem 0.3rem 1.5rem 0.3rem;
-            padding: 1.8rem 1.5rem;
+            background: #121c0d;
+            border-radius: 2rem 0.5rem 2rem 0.5rem;
+            padding: 2rem 1.5rem;
             border: 1px solid #435a2e;
             transition: 0.3s;
             position: relative;
+            overflow: hidden;
+        }
+
+        .collection-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #b3e55c, #6f8f4f, #b3e55c);
         }
 
         .collection-card:hover {
             border-color: #b3e55c;
-            box-shadow: 0 12px 30px rgba(179, 229, 92, 0.2);
-            transform: translateY(-4px);
+            box-shadow: 0 16px 35px rgba(179, 229, 92, 0.2);
+            transform: translateY(-6px);
         }
 
         .collection-card .card-icon {
-            font-size: 2.5rem;
-            margin-bottom: 0.8rem;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
         }
 
         .collection-card h3 {
-            font-size: 1.5rem;
+            font-size: 1.7rem;
             font-weight: 700;
             color: #ecffcc;
-            margin-bottom: 0.8rem;
+            margin-bottom: 1rem;
             word-break: break-word;
         }
 
@@ -243,25 +189,60 @@
 
         .collection-card .items-list li {
             color: #b9caa3;
-            padding: 0.3rem 0;
-            padding-left: 1rem;
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
             position: relative;
-            font-size: 0.95rem;
+            font-size: 1rem;
             word-break: break-word;
         }
 
         .collection-card .items-list li::before {
             content: "🪰";
             position: absolute;
-            left: -0.2rem;
+            left: 0;
             font-size: 0.7rem;
-            top: 0.5rem;
+            top: 0.6rem;
+        }
+
+        .collection-card .item-count {
+            display: inline-block;
+            background: #2f4d2f;
+            color: #c7ff7a;
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Состояния загрузки */
+        .loading-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #b9caa3;
+        }
+
+        .loading-state .big-icon {
+            font-size: 5rem;
+            display: block;
+            margin-bottom: 1rem;
+            animation: buzz 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes buzz {
+            from {
+                transform: translateX(-5px) rotate(-5deg);
+            }
+            to {
+                transform: translateX(5px) rotate(5deg);
+            }
         }
 
         .empty-state {
             text-align: center;
             padding: 4rem 2rem;
             color: #8fa87a;
+            grid-column: 1 / -1;
         }
 
         .empty-state .big-icon {
@@ -274,26 +255,18 @@
             font-size: 1.2rem;
         }
 
-        .stats-bar {
-            background: #1b2615;
-            border-radius: 2rem;
-            padding: 1rem 2rem;
-            margin-bottom: 2rem;
-            border: 1px solid #4d6432;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            justify-content: center;
-            color: #b9caa3;
-            font-weight: 600;
-        }
-
-        .stats-bar span {
-            color: #c7ff7a;
+        .error-state {
+            background: #2d1515;
+            border: 1px solid #8b4a4a;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            color: #e9b8b8;
+            margin: 2rem 0;
         }
 
         footer {
-            margin-top: 3rem;
+            margin-top: 4rem;
             text-align: center;
             border-top: 1px dashed #50693a;
             padding-top: 2rem;
@@ -327,57 +300,37 @@
         <a href="https://Muhi-V-Uhah.github.io" class="back-link">🏠 На главную</a>
     </header>
 
-    <!-- Редактор go.txt -->
-    <section class="editor-section">
-        <h2>📝 go.txt</h2>
-        <p class="hint">
-            Формат: <code>;название один, название два, название три;</code><br>
-            Каждый блок между <code>;</code> — это коллекция. Внутри блока названия через запятую.
-        </p>
-        <textarea id="goTxtInput" placeholder=";Мохнатые, Глазастые, Полосатые;
-        ;Зелёные, Крылатые;
-        ;Экзотика, Редкие кадры, Макро;" rows="5">;Мохнатые, Глазастые, Полосатые;
-;Зелёные, Крылатые;
-;Экзотика, Редкие кадры, Макро;</textarea>
-        <div class="btn-row">
-            <button class="btn" onclick="parseAndRender()">🔄 Обновить коллекции</button>
-            <button class="btn btn-outline" onclick="resetToDefault()">↩ Сбросить</button>
-            <button class="btn btn-outline" onclick="copyToClipboard()">📋 Копировать go.txt</button>
-        </div>
-    </section>
-
     <!-- Статистика -->
-    <div class="stats-bar" id="statsBar">
-        Коллекций: <span id="collectionsCount">3</span> | Всего позиций: <span id="itemsCount">8</span>
+    <div class="stats-bar" id="statsBar" style="display: none;">
+        📁 Коллекций: <span id="collectionsCount">0</span> | 🪰 Всего мух: <span id="itemsCount">0</span>
     </div>
 
     <!-- Сетка коллекций -->
     <div class="collections-grid" id="collectionsGrid">
-        <!-- Генерируется динамически -->
+        <div class="loading-state">
+            <span class="big-icon">🪰</span>
+            <p>Загружаем коллекции...</p>
+        </div>
     </div>
 
     <footer>
         <p>🪰 Muhi_V_Uhah • Коллекции • 2026</p>
-        <p style="margin-top: 0.3rem;">go.txt — наш формат данных</p>
+        <p style="margin-top: 0.3rem;">Все фотки мух бесплатно</p>
     </footer>
 </div>
 
 <script>
-    // Эмодзи для разных типов коллекций
-    const collectionIcons = ['📁', '📂', '🗃', '🖼', '🎞', '📸', '🔬', '🧬', '✨', '💎', '🌟', '🦋', '🐝', '🪲', '🦗', '🔍'];
+    // Эмодзи для коллекций
+    const collectionIcons = ['📁', '📂', '🗃', '🖼', '🎞', '📸', '🔬', '🧬', '✨', '💎', '🌟', '🦋', '🐝', '🪲', '🦗', '🔍', '🎯', '💚', '🌿', '🍀'];
 
     function parseGoTxt(text) {
-        // Разбиваем по символу ;
         const blocks = text.split(';');
-
         const collections = [];
 
         blocks.forEach(block => {
-            // Убираем пробелы по краям
             const trimmed = block.trim();
-            if (trimmed === '') return; // пропускаем пустые блоки
+            if (trimmed === '') return;
 
-            // Разбиваем по запятым
             const items = trimmed
                 .split(',')
                 .map(item => item.trim())
@@ -385,8 +338,8 @@
 
             if (items.length > 0) {
                 collections.push({
-                    name: items[0], // первое название как имя коллекции
-                    items: items     // все названия внутри
+                    name: items[0],
+                    items: items
                 });
             }
         });
@@ -400,21 +353,29 @@
 
     function renderCollections(collections) {
         const grid = document.getElementById('collectionsGrid');
+        const statsBar = document.getElementById('statsBar');
         const collectionsCountEl = document.getElementById('collectionsCount');
         const itemsCountEl = document.getElementById('itemsCount');
 
         if (!grid) return;
 
-        // Считаем статистику
         const totalItems = collections.reduce((sum, col) => sum + col.items.length, 0);
+
+        // Обновляем статистику
         collectionsCountEl.textContent = collections.length;
         itemsCountEl.textContent = totalItems;
+        if (collections.length > 0) {
+            statsBar.style.display = 'flex';
+        } else {
+            statsBar.style.display = 'none';
+        }
 
         if (collections.length === 0) {
             grid.innerHTML = `
-                        <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state">
                             <span class="big-icon">📭</span>
-                            <p>Коллекций пока нет. Заполните go.txt!</p>
+                            <p>Коллекций пока нет</p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Заполните go.txt и обновите страницу</p>
                         </div>
                     `;
             return;
@@ -427,14 +388,16 @@
             card.className = 'collection-card';
 
             const icon = getIcon(index);
+            const itemCount = collection.items.length;
 
             let itemsHTML = '';
-            collection.items.forEach((item, i) => {
+            collection.items.forEach(item => {
                 itemsHTML += `<li>${item}</li>`;
             });
 
             card.innerHTML = `
-                        <div class="card-icon">${icon}</div>
+                        <span class="card-icon">${icon}</span>
+                        <span class="item-count">${itemCount} шт.</span>
                         <h3>${collection.name}</h3>
                         <ul class="items-list">
                             ${itemsHTML}
@@ -445,82 +408,47 @@
         });
     }
 
-    function parseAndRender() {
-        const textarea = document.getElementById('goTxtInput');
-        if (!textarea) return;
+    function showError(message) {
+        const grid = document.getElementById('collectionsGrid');
+        const statsBar = document.getElementById('statsBar');
+        if (statsBar) statsBar.style.display = 'none';
+        if (grid) {
+            grid.innerHTML = `
+                        <div class="error-state" style="grid-column: 1 / -1;">
+                            <span style="font-size: 3rem;">⚠️</span>
+                            <p style="margin-top: 1rem;">${message}</p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Проверьте файл go.txt в папке проекта</p>
+                        </div>
+                    `;
+        }
+    }
 
-        const text = textarea.value;
-        const collections = parseGoTxt(text);
-        renderCollections(collections);
-
-        // Сохраняем в localStorage
+    // Загрузка go.txt
+    async function loadGoTxt() {
         try {
-            localStorage.setItem('muhi_collections_gotxt', text);
-        } catch (e) {
-            // игнорируем ошибки localStorage
+            const response = await fetch('./go.txt');
+
+            if (!response.ok) {
+                throw new Error(`Файл go.txt не найден (ошибка ${response.status})`);
+            }
+
+            const text = await response.text();
+
+            if (!text.trim()) {
+                throw new Error('Файл go.txt пуст');
+            }
+
+            const collections = parseGoTxt(text);
+            renderCollections(collections);
+        } catch (error) {
+            console.error('Ошибка загрузки go.txt:', error);
+            showError(error.message || 'Не удалось загрузить go.txt');
         }
     }
 
-    function resetToDefault() {
-        const defaultText = `;Мохнатые, Глазастые, Полосатые;
-;Зелёные, Крылатые;
-;Экзотика, Редкие кадры, Макро;`;
-        const textarea = document.getElementById('goTxtInput');
-        if (textarea) {
-            textarea.value = defaultText;
-        }
-        parseAndRender();
-    }
-
-    function copyToClipboard() {
-        const textarea = document.getElementById('goTxtInput');
-        if (!textarea) return;
-
-        const text = textarea.value;
-        navigator.clipboard.writeText(text).then(() => {
-            // Визуальная обратная связь
-            const btn = event.target;
-            const originalText = btn.textContent;
-            btn.textContent = '✓ Скопировано!';
-            btn.style.background = '#c7ff7a';
-            setTimeout(() => {
-                btn.textContent = originalText;
-                btn.style.background = '';
-            }, 1500);
-        }).catch(() => {
-            alert('Не удалось скопировать. Выделите текст вручную.');
-        });
-    }
-
-    // Инициализация при загрузке
+    // Запуск при загрузке страницы
     window.addEventListener('DOMContentLoaded', function() {
-        const textarea = document.getElementById('goTxtInput');
-
-        // Пробуем загрузить из localStorage
-        let savedText = null;
-        try {
-            savedText = localStorage.getItem('muhi_collections_gotxt');
-        } catch (e) {
-            // игнорируем
-        }
-
-        if (savedText && textarea) {
-            textarea.value = savedText;
-        }
-
-        // Парсим и рендерим
-        parseAndRender();
-
-        // Автообновление при вводе (с задержкой)
-        let debounceTimer;
-        if (textarea) {
-            textarea.addEventListener('input', function() {
-                clearTimeout(debounceTimer);
-                debounceTimer = setTimeout(() => {
-                    parseAndRender();
-                }, 500);
-            });
-        }
+        loadGoTxt();
     });
 </script>
 </body>
