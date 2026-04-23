@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, shrink-to-fit=no">
+    <title>Коллекции • Muhi_V_Uhah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0e0a;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #e9f5e1;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fly-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 30%, #1e3a1e 1px, transparent 1px),
+            radial-gradient(circle at 80% 70%, #2d462d 1px, transparent 1px);
+            background-size: 60px 60px, 80px 80px;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1.5rem 1.8rem;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        /* Шапка */
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px dashed #6f8f4f;
+            padding-bottom: 1.2rem;
+            margin-bottom: 2.5rem;
+            gap: 1rem;
+        }
+
+        .logo-block {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 3.2rem;
+            filter: drop-shadow(0 0 12px #b3e55c);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-icon:hover {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .logo-text h1 {
+            font-family: 'Rubik Glitch', 'Inter', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            color: #c7ff7a;
+            text-shadow: 4px 4px 0 #1a2e0e;
+            line-height: 1;
+        }
+
+        .logo-text p {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #a7c78b;
+            margin-top: 0.2rem;
+        }
+
+        .back-link {
+            color: #c7ff7a;
+            text-decoration: none;
+            font-weight: 600;
+            background: #1b2615;
+            padding: 0.6rem 1.5rem;
+            border-radius: 3rem;
+            border: 2px solid #b3e55c;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .back-link:hover {
+            background: #b3e55c;
+            color: #0a1f04;
+        }
+
+        /* Блок редактора go.txt */
+        .editor-section {
+            background: #121c0d;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #4d6432;
+        }
+
+        .editor-section h2 {
+            font-size: 1.8rem;
+            color: #d4f2a4;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .editor-section .hint {
+            color: #8fa87a;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .editor-section .hint code {
+            background: #1a2e0e;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.3rem;
+            color: #c7ff7a;
+            font-style: normal;
+        }
+
+        textarea {
+            width: 100%;
+            background: #0a0e0a;
+            border: 2px solid #4d6432;
+            border-radius: 1rem;
+            color: #e9f5e1;
+            font-family: 'Inter', monospace;
+            font-size: 1rem;
+            padding: 1.2rem;
+            resize: vertical;
+            min-height: 120px;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #b3e55c;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            background: #b3e55c;
+            border: none;
+            color: #0a2005;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 0.8rem 2rem;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid #f3ffcf;
+        }
+
+        .btn:hover {
+            background: #d0ff7a;
+            transform: scale(1.03);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #b3e55c;
+            color: #dcffaf;
+        }
+
+        .btn-outline:hover {
+            background: #b3e55c;
+            color: #0a1f04;
+        }
+
+        /* Сетка коллекций */
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .collection-card {
+            background: #1b2615;
+            border-radius: 1.5rem 0.3rem 1.5rem 0.3rem;
+            padding: 1.8rem 1.5rem;
+            border: 1px solid #435a2e;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .collection-card:hover {
+            border-color: #b3e55c;
+            box-shadow: 0 12px 30px rgba(179, 229, 92, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .collection-card .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .collection-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ecffcc;
+            margin-bottom: 0.8rem;
+            word-break: break-word;
+        }
+
+        .collection-card .items-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .collection-card .items-list li {
+            color: #b9caa3;
+            padding: 0.3rem 0;
+            padding-left: 1rem;
+            position: relative;
+            font-size: 0.95rem;
+            word-break: break-word;
+        }
+
+        .collection-card .items-list li::before {
+            content: "🪰";
+            position: absolute;
+            left: -0.2rem;
+            font-size: 0.7rem;
+            top: 0.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #8fa87a;
+        }
+
+        .empty-state .big-icon {
+            font-size: 5rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            font-size: 1.2rem;
+        }
+
+        .stats-bar {
+            background: #1b2615;
+            border-radius: 2rem;
+            padding: 1rem 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #4d6432;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            color: #b9caa3;
+            font-weight: 600;
+        }
+
+        .stats-bar span {
+            color: #c7ff7a;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            border-top: 1px dashed #50693a;
+            padding-top: 2rem;
+            padding-bottom: 1rem;
+            color: #8fa87a;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .logo-text h1 {
+                font-size: 1.8rem;
+            }
+            .collections-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="fly-pattern"></div>
+<div class="container">
+    <!-- Шапка -->
+    <header>
+        <div class="logo-block">
+            <div class="logo-icon">🗂</div>
+            <div class="logo-text">
+                <h1>Коллекции</h1>
+                <p>Muhi_V_Uhah</p>
+            </div>
+        </div>
+        <a href="https://Muhi-V-Uhah.github.io" class="back-link">🏠 На главную</a>
+    </header>
+
+    <!-- Редактор go.txt -->
+    <section class="editor-section">
+        <h2>📝 go.txt</h2>
+        <p class="hint">
+            Формат: <code>;название один, название два, название три;</code><br>
+            Каждый блок между <code>;</code> — это коллекция. Внутри блока названия через запятую.
+        </p>
+        <textarea id="goTxtInput" placeholder=";Мохнатые, Глазастые, Полосатые;
+        ;Зелёные, Крылатые;
+        ;Экзотика, Редкие кадры, Макро;" rows="5">;Мохнатые, Глазастые, Полосатые;
+;Зелёные, Крылатые;
+;Экзотика, Редкие кадры, Макро;</textarea>
+        <div class="btn-row">
+            <button class="btn" onclick="parseAndRender()">🔄 Обновить коллекции</button>
+            <button class="btn btn-outline" onclick="resetToDefault()">↩ Сбросить</button>
+            <button class="btn btn-outline" onclick="copyToClipboard()">📋 Копировать go.txt</button>
+        </div>
+    </section>
+
+    <!-- Статистика -->
+    <div class="stats-bar" id="statsBar">
+        Коллекций: <span id="collectionsCount">3</span> | Всего позиций: <span id="itemsCount">8</span>
+    </div>
+
+    <!-- Сетка коллекций -->
+    <div class="collections-grid" id="collectionsGrid">
+        <!-- Генерируется динамически -->
+    </div>
+
+    <footer>
+        <p>🪰 Muhi_V_Uhah • Коллекции • 2026</p>
+        <p style="margin-top: 0.3rem;">go.txt — наш формат данных</p>
+    </footer>
+</div>
+
+<script>
+    // Эмодзи для разных типов коллекций
+    const collectionIcons = ['📁', '📂', '🗃', '🖼', '🎞', '📸', '🔬', '🧬', '✨', '💎', '🌟', '🦋', '🐝', '🪲', '🦗', '🔍'];
+
+    function parseGoTxt(text) {
+        // Разбиваем по символу ;
+        const blocks = text.split(';');
+
+        const collections = [];
+
+        blocks.forEach(block => {
+            // Убираем пробелы по краям
+            const trimmed = block.trim();
+            if (trimmed === '') return; // пропускаем пустые блоки
+
+            // Разбиваем по запятым
+            const items = trimmed
+                .split(',')
+                .map(item => item.trim())
+                .filter(item => item !== '');
+
+            if (items.length > 0) {
+                collections.push({
+                    name: items[0], // первое название как имя коллекции
+                    items: items     // все названия внутри
+                });
+            }
+        });
+
+        return collections;
+    }
+
+    function getIcon(index) {
+        return collectionIcons[index % collectionIcons.length];
+    }
+
+    function renderCollections(collections) {
+        const grid = document.getElementById('collectionsGrid');
+        const collectionsCountEl = document.getElementById('collectionsCount');
+        const itemsCountEl = document.getElementById('itemsCount');
+
+        if (!grid) return;
+
+        // Считаем статистику
+        const totalItems = collections.reduce((sum, col) => sum + col.items.length, 0);
+        collectionsCountEl.textContent = collections.length;
+        itemsCountEl.textContent = totalItems;
+
+        if (collections.length === 0) {
+            grid.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1 / -1;">
+                            <span class="big-icon">📭</span>
+                            <p>Коллекций пока нет. Заполните go.txt!</p>
+                        </div>
+                    `;
+            return;
+        }
+
+        grid.innerHTML = '';
+
+        collections.forEach((collection, index) => {
+            const card = document.createElement('div');
+            card.className = 'collection-card';
+
+            const icon = getIcon(index);
+
+            let itemsHTML = '';
+            collection.items.forEach((item, i) => {
+                itemsHTML += `<li>${item}</li>`;
+            });
+
+            card.innerHTML = `
+                        <div class="card-icon">${icon}</div>
+                        <h3>${collection.name}</h3>
+                        <ul class="items-list">
+                            ${itemsHTML}
+                        </ul>
+                    `;
+
+            grid.appendChild(card);
+        });
+    }
+
+    function parseAndRender() {
+        const textarea = document.getElementById('goTxtInput');
+        if (!textarea) return;
+
+        const text = textarea.value;
+        const collections = parseGoTxt(text);
+        renderCollections(collections);
+
+        // Сохраняем в localStorage
+        try {
+            localStorage.setItem('muhi_collections_gotxt', text);
+        } catch (e) {
+            // игнорируем ошибки localStorage
+        }
+    }
+
+    function resetToDefault() {
+        const defaultText = `;Мохнатые, Глазастые, Полосатые;
+;Зелёные, Крылатые;
+;Экзотика, Редкие кадры, Макро;`;
+        const textarea = document.getElementById('goTxtInput');
+        if (textarea) {
+            textarea.value = defaultText;
+        }
+        parseAndRender();
+    }
+
+    function copyToClipboard() {
+        const textarea = document.getElementById('goTxtInput');
+        if (!textarea) return;
+
+        const text = textarea.value;
+        navigator.clipboard.writeText(text).then(() => {
+            // Визуальная обратная связь
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Скопировано!';
+            btn.style.background = '#c7ff7a';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+            }, 1500);
+        }).catch(() => {
+            alert('Не удалось скопировать. Выделите текст вручную.');
+        });
+    }
+
+    // Инициализация при загрузке
+    window.addEventListener('DOMContentLoaded', function() {
+        const textarea = document.getElementById('goTxtInput');
+
+        // Пробуем загрузить из localStorage
+        let savedText = null;
+        try {
+            savedText = localStorage.getItem('muhi_collections_gotxt');
+        } catch (e) {
+            // игнорируем
+        }
+
+        if (savedText && textarea) {
+            textarea.value = savedText;
+        }
+
+        // Парсим и рендерим
+        parseAndRender();
+
+        // Автообновление при вводе (с задержкой)
+        let debounceTimer;
+        if (textarea) {
+            textarea.addEventListener('input', function() {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    parseAndRender();
+                }, 500);
+            });
+        }
+    });
+</script>
+</body>
+</html>
